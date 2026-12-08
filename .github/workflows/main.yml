@@ -1,5 +1,18 @@
 name: CI
-on: push
+on: 
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'config/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'mise.toml'
+      - '.github/workflows/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 jobs:
   check:
     runs-on: ubuntu-26.04
