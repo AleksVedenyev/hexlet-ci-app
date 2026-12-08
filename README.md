@@ -48,3 +48,6 @@ This repository is created and maintained by the team and the community of Hexle
 CI training
 
 Add new branch ci-training
+CI training
+
+Hello Hello
