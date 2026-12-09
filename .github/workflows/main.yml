@@ -11,6 +11,9 @@ jobs:
   lint:
     runs-on: ubuntu-26.04
     steps:
+      - name: Manual run information
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: echo 'This step was requested manually'
       - name: Show workflow values    
         run: |
           printf '%s\n' "$CHECK_LABEL"
