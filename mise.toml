@@ -28,6 +28,9 @@ run = ["pnpm run lint", "pnpm run format:check"]
 description = "Запустить тесты и сохранить JUnit-отчёт"
 run = "pnpm test"
 
+[tasks.serve-demo]
+run = "node demo-server.js"
+
 [tasks.start]
 description = "Собрать и запустить приложение"
 depends = ["build"]
