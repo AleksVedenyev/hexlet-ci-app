@@ -11,17 +11,11 @@ jobs:
   tests:
     runs-on: ubuntu-26.04
     steps:
-      - name: Check training secret
-        if: ${{ github.event_name == 'workflow_dispatch' }}
+      - name: Show pull request title
+        if: ${{ github.event_name == 'pull_request' }}
         env:
-          TRAINING_SECRET: ${{ secrets.TRAINING_SECRET }}
-        run: |
-          test -n "$TRAINING_SECRET"
-          echo 'Training secret is available'
-      - name: Read repository information
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api "repos/$GITHUB_REPOSITORY" --jq .full_name
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE"
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.0
         with:
