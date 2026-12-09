@@ -18,7 +18,7 @@ jobs:
       - name: Test
         id: tests
         background: true
-        run: mise run test
+        run: exit code 1
       - name: Lint
         run: mise run lint
       - name: Wait for tests
