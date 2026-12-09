@@ -5,10 +5,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-env:
-  CHECK_LABEL: training
 jobs:
-  lint:
+  tests:
     runs-on: ubuntu-26.04
     steps:
       - name: Check training secret
@@ -31,9 +29,3 @@ jobs:
       - name: Explain failure
         if: ${{ failure() }}
         run: echo 'A check failed. Open the first failed step and inspect its log.'
-  verify:
-    name: CI result
-    runs-on: ubuntu-26.04
-    needs: [lint, test]
-    steps:
-      - run: echo "All checks passed"
