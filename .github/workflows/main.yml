@@ -5,28 +5,35 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  parallel-demo:
+  tests:
     runs-on: ubuntu-26.04
     steps:
-      - name: Show pull request title
-        if: ${{ github.event_name == 'pull_request' }}
+      - name: Check training secret
+        if: ${{ github.event_name == 'workflow_dispatch' }}
         env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$PR_TITLE"
+          TRAINING_SECRET: ${{ secrets.TRAINING_SECRET }}
+        run: |
+          test -n "$TRAINING_SECRET"
+          echo 'Training secret is available'
+      - name: Read repository information
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api "repos/$GITHUB_REPOSITORY" --jq .full_name
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.0
         with:
           install: true
       - name: Setup
         run: mise run setup
+      - name: Lint
+        run: mise run lint
       - name: Test
         id: tests
         background: true
         run: mise run test
-      - name: Lint
-        run: mise run lint
-      - name: Wait for tests
-        wait: tests
-      - name: Wait for remaining work
-        wait-all:
+      - name: Explain failure
+        if: ${{ failure() }}
+        run: echo 'A check failed. Open the first failed step and inspect its log.'
