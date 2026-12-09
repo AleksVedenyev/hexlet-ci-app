@@ -26,6 +26,10 @@ jobs:
   test:
     runs-on: ubuntu-26.04
     steps:
+      - name: My OWN env
+        env:
+          CHECK_LABEL: YOYOYO
+        run: printf '%s\n' "$CHECK_LABEL"
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.0
         with:
