@@ -11,15 +11,13 @@ jobs:
   lint:
     runs-on: ubuntu-26.04
     steps:
-      - name: Manual run information
+      - name: Check training secret
         if: ${{ github.event_name == 'workflow_dispatch' }}
-        run: echo 'This step was requested manually'
-      - name: Show run information
         env:
-          LABEL: ${{ vars.CI_LABEL || 'training' }}
-          EVENT_NAME: ${{ github.event_name }}
-          WORKFLOW_NAME: ${{ github.workflow }}
-        run: printf '%s\n' "$LABEL" "$EVENT_NAME" "$WORKFLOW_NAME"
+          TRAINING_SECRET: ${{ secrets.TRAINING_SECRET }}
+        run: |
+          test -n "$TRAINING_SECRET"
+          echo 'Training secret is available'
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.0
         with:
@@ -28,21 +26,8 @@ jobs:
         run: mise run setup
       - name: Lint
         run: mise run lint
-  test:
-    runs-on: ubuntu-26.04
-    steps:
-      - name: My OWN env
-        env:
-          CHECK_LABEL: YOYOYO
-        run: printf '%s\n' "$CHECK_LABEL"
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.6.0
-        with:
-          install: true
-      - name: Setup
-        run: mise run setup    
       - name: Test
-        run: exit code 1
+        run: mise run test
       - name: Explain failure
         if: ${{ failure() }}
         run: echo 'A check failed. Open the first failed step and inspect its log.'
